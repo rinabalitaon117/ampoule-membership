@@ -289,3 +289,71 @@ footer p {
         padding: 20px;
     }
 }
+
+/* CUSTOM REGISTRATION -UP */
+.up-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.up-box {
+    background: #171717;
+    color: #f8f6f2;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border: 2px solid #d6b46c;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.up-box h2 {
+    color: #d6b46c;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.up-box p {
+    line-height: 1.7;
+}
+
+#upDetails {
+    text-align: left;
+    line-height: 1.8;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+#upMessage {
+    max-width: 300px;
+    margin: 15px auto;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: center;
+}
+
+#upBox.error h2 {
+    color: #e58b8b;
+}
+
+#upBox.success h2 {
+    color: #d6b46c;
+}
+
+#closeup {
+    background: #d6b46c;
+    color: #171717;
+    margin-top: 20px;
+}
+
+#closeup:hover {
+    background: #f0d99e;
+}

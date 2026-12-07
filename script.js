@@ -1,10 +1,32 @@
+
 const form = document.getElementById("registrationForm");
 
-form.addEventListener("submit", function(event) {
+const upOverlay = document.getElementById("upOverlay");
+const upBox = document.getElementById("upBox");
+const upTitle = document.getElementById("upTitle");
+const upMessage = document.getElementById("upMessage");
+const upDetails = document.getElementById("upDetails");
+const closeup = document.getElementById("closeup");
 
+// SHOW CUSTOM -UP
+function showup(type, title, message, details = "") {
+    upBox.className = "up-box " + type;
+    upTitle.textContent = title;
+    upMessage.textContent = message;
+    upDetails.textContent = details;
+
+    upOverlay.style.display = "flex";
+}
+
+// CLOSE -UP
+closeup.addEventListener("click", function() {
+    upOverlay.style.display = "none";
+});
+
+// CHECK REGISTRATION FORM
+form.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    // GET FORM VALUES
     const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
     const contact = document.getElementById("contact").value.trim();
@@ -12,24 +34,22 @@ form.addEventListener("submit", function(event) {
     const birthdate = document.getElementById("birthdate").value;
     const membership = document.getElementById("membershipType").value;
 
-    const invalidAlertMessage =
-        "REGISTRATION UNSUCCESSFUL!\n\n" +
-        "Please make sure you meet all requirements:\n" +
-        "- Enter a valid 11-digit contact number (Example: 09171234567)\n" +
-        "- You must be at least 18 years old to register for AMPOULE membership.";
-
     // CHECK CONTACT NUMBER
     if (!/^[0-9]{11}$/.test(contact)) {
-        alert(invalidAlertMessage);
+        showup(
+            "error",
+            "REGISTRATION FAILED",
+            "Please enter a valid 11-digit contact number.",
+            "Example: 09171234567"
+        );
         return;
     }
 
-    // CHECK AGE REQUIREMENT
+    // CHECK AGE
     const today = new Date();
     const birth = new Date(birthdate + "T00:00:00");
 
     let age = today.getFullYear() - birth.getFullYear();
-
     const monthDifference = today.getMonth() - birth.getMonth();
 
     if (
@@ -39,22 +59,24 @@ form.addEventListener("submit", function(event) {
         age--;
     }
 
-    // CHECK IF APPLICANT IS AT LEAST 18
     if (age < 18) {
-        alert(invalidAlertMessage);
+        showup(
+            "error",
+            "REGISTRATION FAILED",
+            "Sorry! You must be at least 18 years old to register for AMPOULE membership."
+        );
         return;
     }
 
     // SUCCESSFUL REGISTRATION
-    alert(
-        "REGISTRATION SUCCESSFUL!\n\n" +
-        "Welcome to AMPOULE!\n\n" +
-        "Name: " + fullName + "\n" +
-        "Email: " + email + "\n" +
-        "Contact Number: " + contact + "\n" +
-        "Membership: " + membership + "\n\n" +
-        "Thank you for choosing AMPOULE!\n" +
-        "Beauty begins with you."
+    showup(
+        "success",
+        "REGISTRATION SUCCESSFUL!",
+        "Your registration is complete!\nWelcome to AMPOULE.",
+        "Name: " + fullName + 
+        "\nEmail: " + email +
+        "\nContact Number: " + contact +
+        "\nMembership: " + membership +
+        "\n\nBeauty begins with you."
     );
-
 });
